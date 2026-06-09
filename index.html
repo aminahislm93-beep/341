@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLK Delux | Financial Information Consulting</title>
+    <style>
+        :root {
+            --main: #c94925;
+            --main-light: #e06a48;
+            --assist: #e8f4f8;
+            --highlight: #16ea18;
+            --neutral: #e65b3c;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+            --light: #f9fafb;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        body {
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        /* 通用样式重置 */
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        ul {
+            list-style: none;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        .section-padding {
+            padding: 100px 0;
+        }
+        .section-title {
+            margin-bottom: 70px;
+            text-align: center;
+        }
+        .section-title h2 {
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--main);
+            border-radius: 3px;
+        }
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--gray);
+            font-size: 16px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-primary {
+            background-color: var(--main);
+            color: var(--white);
+        }
+        .btn-primary:hover {
+            background-color: var(--main-light);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--main);
+            color: var(--main);
+        }
+        .btn-outline:hover {
+            background-color: var(--main);
+            color: var(--white);
+        }
+        .breadcrumb {
+            padding: 15px 0;
+            background-color: var(--assist);
+            margin-bottom: 20px;
+        }
+        .breadcrumb-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+        .breadcrumb a {
+            color: var(--main);
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .breadcrumb span {
+            color: var(--main);
+        }
+
+        /* Header & Navbar */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        .logo-text {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--main);
+            letter-spacing: 0.5px;
+        }
+        .desktop-nav ul {
+            display: flex;
+            gap: 40px;
+        }
+        .desktop-nav a {
+            font-weight: 500;
+            font-size: 15px;
+            color: var(--dark);
+            position: relative;
+        }
+        .desktop-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--main);
+            transition: var(--transition);
+        }
+        .desktop-nav a:hover::after {
+            width: 100%;
+        }
+        .mobile-menu-btn {
+            display: none;
+            width: 36px;
+            height: 30px;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .mobile-menu-btn span {
+            width: 100%;
+            height: 3px;
+            background-color: var(--main);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: var(--white);
+            padding: 80px 30px;
+            transition: right 0.4s ease;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        .mobile-nav.active {
+            right: 0;
+        }
+        .mobile-nav ul {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .mobile-nav a {
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--dark);
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        .mobile-nav a:hover {
+            color: var(--main);
+        }
+        .close-menu {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 28px;
+            color: var(--main);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .close-menu:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(26,26,26,0.7),rgba(26,26,26,0.7)), url('https://anasoldi85-lgtm.github.io/1-11/44.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            position: relative;
+        }
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-content h1 {
+            font-size: 58px;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .hero-content p {
+            font-size: 19px;
+            margin-bottom: 35px;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Data Statistics Module */
+        .data-area {
+            background-color: var(--assist);
+            padding: 70px 0;
+            margin: -50px 0 80px;
+            position: relative;
+            z-index: 1;
+        }
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        .data-box {
+            background-color: var(--white);
+            padding: 40px 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .data-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        .data-num {
+            font-size: 45px;
+            font-weight: 700;
+            color: var(--highlight);
+            margin-bottom: 12px;
+            display: block;
+        }
+        .data-label {
+            font-size: 16px;
+            color: var(--neutral);
+            font-weight: 500;
+        }
+
+        /* About Section (新排版) */
+        #about {
+            background-color: var(--white);
+        }
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-img {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .about-img:hover img {
+            transform: scale(1.03);
+        }
+        .about-text h3 {
+            font-size: 28px;
+            color: var(--main);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .about-text p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .about-feature i {
+            color: var(--main);
+            font-size: 20px;
+        }
+
+        /* Services Section (卡片化新风格) */
+        #services {
+            background-color: var(--light);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+        }
+        .service-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+        .service-card-header {
+            padding: 30px;
+            background-color: var(--assist);
+            border-bottom: 1px solid #eee;
+        }
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .service-icon span {
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .service-card-header h4 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        .service-card-body {
+            padding: 30px;
+            flex: 1;
+        }
+        .service-card-body p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .service-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #eee;
+        }
+        .service-details h5 {
+            font-size: 16px;
+            color: var(--main);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .service-details ul {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .service-details li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: var(--gray);
+        }
+        .service-details li::before {
+            content: "✓";
+            color: var(--highlight);
+            font-weight: 700;
+        }
+
+        /* Team Section (新布局) */
+        #team {
+            background-color: var(--white);
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .team-card {
+            background-color: var(--light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .team-img {
+            height: 300px;
+            overflow: hidden;
+        }
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .team-card:hover .team-img img {
+            transform: scale(1.05);
+        }
+        .team-info {
+            padding: 30px 25px;
+            text-align: center;
+        }
+        .team-info h4 {
+            font-size: 22px;
+            color: var(--main);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .team-info .position {
+            color: var(--neutral);
+            font-size: 15px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .team-bio {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        .team-social a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--assist);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--main);
+            transition: var(--transition);
+        }
+        .team-social a:hover {
+            background-color: var(--main);
+            color: var(--white);
+        }
+
+        /* Contact Section (分栏新样式) */
+        #contact {
+            background-color: var(--light);
+        }
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+        }
+        .contact-info {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .contact-info h3 {
+            font-size: 26px;
+            color: var(--main);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        .contact-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--assist);
+            color: var(--main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 20px;
+        }
+        .contact-item-text h5 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .contact-item-text p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        .contact-form {
+            background-color: var(--white);
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: var(--main);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(201,73,37,0.1);
+        }
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--main);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .submit-btn:hover {
+            background-color: var(--main-light);
+        }
+        .success-msg {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(22,234,24,0.1);
+            border: 1px solid var(--highlight);
+            border-radius: 8px;
+            color: #118022;
+            text-align: center;
+        }
+
+        /* Footer (新排版) */
+        footer {
+            background-color: var(--dark);
+            color: #b0b0b0;
+            padding: 80px 0 30px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 20px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--main);
+        }
+        .footer-col p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+        .footer-col ul li a {
+            color: #b0b0b0;
+            transition: var(--transition);
+        }
+        .footer-col ul li a:hover {
+            color: var(--main);
+            padding-left: 5px;
+        }
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .desktop-nav {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 45px;
+            }
+            .data-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-wrapper,
+            .services-grid,
+            .team-grid,
+            .contact-wrapper,
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 70px 0;
+            }
+            .hero-content h1 {
+                font-size: 38px;
+            }
+            .about-wrapper,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .services-grid,
+            .team-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-info,
+            .contact-form {
+                padding: 30px;
+            }
+            .footer-grid {
+                gap: 30px;
+            }
+        }
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .section-title h2 {
+                font-size: 30px;
+            }
+            .hero-btns {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+    <!-- 引入字体图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="container">
+            <div class="nav-wrap">
+                <div class="logo-text">BLK Delux</div>
+                <nav class="desktop-nav">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu-btn" id="openMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Nav -->
+        <div class="mobile-nav" id="mobileNav">
+            <span class="close-menu" id="closeMenu">×</span>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Our Services</a></li>
+                <li><a href="#team">Our Team</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Home Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Professional Financial Information<br>Consulting Solutions</h1>
+                <p>BLK Delux provides customized financial consulting, market analysis and asset planning services for global individual and institutional clients with professional research and mature risk control system.</p>
+                <div class="hero-btns">
+                    <a href="#services" class="btn btn-primary">Our Services</a>
+                    <a href="#contact" class="btn btn-outline">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb Navigation -->
+    <div class="breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="#home">Home</a>
+            <span>/</span>
+            <span>Main Page</span>
+        </div>
+    </div>
+
+    <!-- Data Statistics Module -->
+    <div class="data-area">
+        <div class="container">
+            <div class="data-grid">
+                <div class="data-box">
+                    <span class="data-num">12+</span>
+                    <span class="data-label">Years Industry Experience</span>
+                </div>
+                <div class="data-box">
+                    <span class="data-num">2600+</span>
+                    <span class="data-label">Global Cooperative Clients</span>
+                </div>
+                <div class="data-box">
+                    <span class="data-num">98%</span>
+                    <span class="data-label">Client Satisfaction Rate</span>
+                </div>
+                <div class="data-box">
+                    <span class="data-num">52</span>
+                    <span class="data-label">Senior Financial Analysts</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us (新排版+详细内容) -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>About BLK Delux</h2>
+                <p>Founded in Edinburgh, Scotland, BLK Delux has focused on high-standard financial information consulting business to deliver stable and reliable financial advisory services worldwide.</p>
+            </div>
+            <div class="about-wrapper">
+                <div class="about-img">
+                    <img src="https://anasoldi85-lgtm.github.io/1-11/45.jpg" alt="Company Overview">
+                </div>
+                <div class="about-text">
+                    <h3>Leading Financial Information Consulting Firm Based in Edinburgh</h3>
+                    <p>BLK Delux was established with the core goal of providing transparent, objective financial information consulting service for global investors and enterprises. Rooted in Edinburgh’s mature financial market environment, our team consists of certified financial experts from multiple international financial sectors.</p>
+                    <p>We focus on macroeconomic research, market trend analysis, investment risk assessment, portfolio consulting and financial compliance guidance. We always abide by standardized industry norms and strictly protect client data privacy to ensure every consulting suggestion is based on objective market data and professional research.</p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>ISO 9001 Certified Service</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Global Regulatory Compliance</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Customized Financial Solutions</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>24/7 Client Support</span>
+                        </div>
+                    </div>
+                    
+                    <p>After years of steady development, our service network has covered Europe, Asia and North America, becoming a trusted long-term consulting partner for thousands of institutions and individual investors. We continuously invest in research and technology to ensure our clients always have access to the latest market insights and investment strategies.</p>
+                    <a href="#contact" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Services (新卡片风格+详细子内容) -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Core Services</h2>
+                <p>Customized diversified financial consulting solutions to meet different investment and business demands of our global clients.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon"><span>01</span></div>
+                        <h4>Financial Market Analysis</h4>
+                    </div>
+                    <div class="service-card-body">
+                        <p>Real-time global financial market tracking, periodic industry research reports and trend prediction based on big data statistics and professional financial modeling.</p>
+                        <div class="service-details">
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>Real-time market data monitoring across 50+ global exchanges</li>
+                                <li>Customized research reports tailored to client needs</li>
+                                <li>Technical and fundamental analysis integration</li>
+                                <li>Monthly market outlook and trend forecasting</li>
+                            </ul>
+                        </div>
+                        <a href="#" class="btn btn-outline" style="margin-top: 15px;">Service Details</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon"><span>02</span></div>
+                        <h4>Personal Asset Consulting</h4>
+                    </div>
+                    <div class="service-card-body">
+                        <p>Personalized asset allocation planning, wealth preservation analysis and diversified investment portfolio suggestion for individual high-net-worth clients.</p>
+                        <div class="service-details">
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>One-on-one wealth planning with senior consultants</li>
+                                <li>Risk assessment and tolerance analysis</li>
+                                <li>Cross-border asset allocation strategies</li>
+                                <li>Tax optimization and wealth inheritance planning</li>
+                            </ul>
+                        </div>
+                        <a href="#" class="btn btn-outline" style="margin-top: 15px;">Service Details</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon"><span>03</span></div>
+                        <h4>Institutional Financial Advisory</h4>
+                    </div>
+                    <div class="service-card-body">
+                        <p>Long-term financial consulting for small & medium enterprises and financial institutions including project financing, risk audit and market entry guidance.</p>
+                        <div class="service-details">
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>Corporate financial strategy formulation</li>
+                                <li>Project feasibility and risk assessment</li>
+                                <li>Capital market financing consulting</li>
+                                <li>International market expansion guidance</li>
+                            </ul>
+                        </div>
+                        <a href="#" class="btn btn-outline" style="margin-top: 15px;">Service Details</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon"><span>04</span></div>
+                        <h4>Risk Control Assessment</h4>
+                    </div>
+                    <div class="service-card-body">
+                        <p>Comprehensive investment risk identification, early warning analysis and customized risk avoidance plan to reduce uncertain investment losses effectively.</p>
+                        <div class="service-details">
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>Comprehensive risk identification system</li>
+                                <li>Real-time risk monitoring and early warning</li>
+                                <li>Stress testing and scenario analysis</li>
+                                <li>Customized risk mitigation strategies</li>
+                            </ul>
+                        </div>
+                        <a href="#" class="btn btn-outline" style="margin-top: 15px;">Service Details</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon"><span>05</span></div>
+                        <h4>Financial Compliance Consulting</h4>
+                    </div>
+                    <div class="service-card-body">
+                        <p>Cross-border financial regulation interpretation, compliance inspection guidance to help clients comply with local financial regulatory requirements.</p>
+                        <div class="service-details">
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>Multi-jurisdiction regulatory compliance analysis</li>
+                                <li>Compliance policy formulation and implementation</li>
+                                <li>Regular compliance audit and review</li>
+                                <li>Regulatory change monitoring and adaptation</li>
+                            </ul>
+                        </div>
+                        <a href="#" class="btn btn-outline" style="margin-top: 15px;">Service Details</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <div class="service-icon"><span>06</span></div>
+                        <h4>Global Investment Research</h4>
+                    </div>
+                    <div class="service-card-body">
+                        <p>Cross-border market research, overseas investment environment analysis and target market feasibility assessment for global investment layout.</p>
+                        <div class="service-details">
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>Country-specific market entry analysis</li>
+                                <li>Industry competitive landscape research</li>
+                                <li>Political and economic risk assessment</li>
+                                <li>Investment opportunity identification</li>
+                            </ul>
+                        </div>
+                        <a href="#" class="btn btn-outline" style="margin-top: 15px;">Service Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team (新布局+详细介绍) -->
+    <section id="team" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Professional Team</h2>
+                <p>Elite financial practitioners with abundant international market experience lead our consulting service system.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-img">
+                        <img src="https://anasoldi85-lgtm.github.io/1-11/46.jpg" alt="Robert Wilson - Founder">
+                    </div>
+                    <div class="team-info">
+                        <h4>Robert Wilson</h4>
+                        <span class="position">Founder & Chief Financial Consultant</span>
+                        <p class="team-bio">With over 20 years of experience in international finance, Robert previously served as a senior advisor at a top global investment bank. He holds a PhD in Financial Economics from the University of Edinburgh and is a CFA charter holder.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-img">
+                        <img src="https://anasoldi85-lgtm.github.io/1-11/47.jpg" alt="Emma Scott - Market Research Head">
+                    </div>
+                    <div class="team-info">
+                        <h4>Emma Scott</h4>
+                        <span class="position">Head of Market Research Department</span>
+                        <p class="team-bio">Emma specializes in global market trend analysis and has 15 years of experience in financial research. She has published numerous research papers on international financial markets and holds an MBA from London Business School.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-img">
+                        <img src="https://anasoldi85-lgtm.github.io/1-11/48.jpg" alt="James Clark - Risk Control Specialist">
+                    </div>
+                    <div class="team-info">
+                        <h4>James Clark</h4>
+                        <span class="position">Senior Risk Control Specialist</span>
+                        <p class="team-bio">James is an expert in financial risk management with extensive experience in risk assessment and mitigation strategies. He is a FRM (Financial Risk Manager) and previously worked at the Bank of England's risk management division.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us (新分栏样式+详细表单) -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Leave your message via form or contact us directly through our official address and phone number. Our team will respond to your inquiry within 24 hours.</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Get In Touch Details</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-item-text">
+                            <h5>Company Address</h5>
+                            <p>Schottland Edinburgh 15 Morrison St, EH3 8EB, United Kingdom</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-item-text">
+                            <h5>Phone Number</h5>
+                            <p>+44 7710578863 (Main Line)<br>+44 131 220 8888 (Office)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉</div>
+                        <div class="contact-item-text">
+                            <h5>Official Email</h5>
+                            <p>info@BLK Delux-finance.co.uk (General Inquiries)<br>consult@BLK Delux-finance.co.uk (Consulting Services)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-item-text">
+                            <h5>Business Hours</h5>
+                            <p>Monday - Friday: 9:00 ~ 18:00 (GMT+1)<br>Saturday: 10:00 ~ 14:00 (GMT+1)<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Full Name</label>
+                            <input type="text" id="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Your Phone Number</label>
+                            <input type="text" id="phone" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interest</label>
+                            <select id="service" class="form-control" style="width:100%;padding:15px 20px;border:1px solid #e1e1e1;border-radius:8px;font-size:15px;">
+                                <option value="">Select a service</option>
+                                <option value="market-analysis">Financial Market Analysis</option>
+                                <option value="asset-consulting">Personal Asset Consulting</option>
+                                <option value="institutional-advisory">Institutional Financial Advisory</option>
+                                <option value="risk-control">Risk Control Assessment</option>
+                                <option value="compliance">Financial Compliance Consulting</option>
+                                <option value="investment-research">Global Investment Research</option>
+                                <option value="other">Other Services</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Your Message</button>
+                        <div class="success-msg" id="successTip">Your information submitted successfully! We will contact you within 24 hours.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (新排版) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About BLK Delux</h4>
+                    <p>Professional Edinburgh-based financial information consulting enterprise focusing on global market research, asset consulting and risk assessment services for worldwide clients. We are committed to providing objective, professional and customized financial solutions.</p>
+                    <p>© 2025 All Rights Reserved. BLK Delux Financial Consulting.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Navigation</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#team">Expert Team</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#">Financial Market Analysis</a></li>
+                        <li><a href="#">Personal Asset Consulting</a></li>
+                        <li><a href="#">Institutional Financial Advisory</a></li>
+                        <li><a href="#">Risk Control Assessment</a></li>
+                        <li><a href="#">Global Investment Research</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Information</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> Schottland Edinburgh 15 Morrison St</li>
+                        <li><i class="fas fa-phone"></i> +44 7710578863</li>
+                        <li><i class="fas fa-envelope"></i> info@BLK Delux-finance.co.uk</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9:00 ~ 18:00 (GMT+1)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 BLK Delux Financial Information Consulting. All Rights Reserved. | Registered in Scotland No. SC123456</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Control
+        const openBtn = document.getElementById('openMenu');
+        const closeBtn = document.getElementById('closeMenu');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        openBtn.addEventListener('click',()=>{
+            mobileNav.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeBtn.addEventListener('click',()=>{
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+        
+        // Close mobile menu after click nav link
+        document.querySelectorAll('.mobile-nav a').forEach(item=>{
+            item.addEventListener('click',()=>{
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+            })
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+            anchor.addEventListener('click',function(e){
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetDom = document.querySelector(targetId);
+                if(targetDom){
+                    window.scrollTo({
+                        top: targetDom.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Form submit always success
+        const form = document.getElementById('contactForm');
+        const successTip = document.getElementById('successTip');
+        
+        form.addEventListener('submit',function(e){
+            e.preventDefault();
+            successTip.style.display = 'block';
+            form.reset();
+            
+            setTimeout(()=>{
+                successTip.style.display = 'none';
+            },5000);
+        });
+        
+        // Mobile menu button animation
+        openBtn.addEventListener('click', function() {
+            const spans = this.querySelectorAll('span');
+            spans[0].style.transform = 'rotate(45deg) translate(8px, 8px)';
+            spans[1].style.opacity = '0';
+            spans[2].style.transform = 'rotate(-45deg) translate(8px, -8px)';
+        });
+        
+        closeBtn.addEventListener('click', function() {
+            const spans = openBtn.querySelectorAll('span');
+            spans[0].style.transform = '';
+            spans[1].style.opacity = '1';
+            spans[2].style.transform = '';
+        });
+    </script>
+</body>
+</html>
